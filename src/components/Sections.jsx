@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Leaf, ShieldCheck, Truck, Gift, Star, Quote } from 'lucide-react'
 import { products } from '../data.js'
 import { why, reviews } from '../sections.js'
+import { fmtDate } from '../reviews.js'
 import ProductCard from './ProductCard.jsx'
 
 const reveal = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' } }
@@ -60,6 +61,9 @@ export function Why({ t, lang }) {
 }
 
 // «Отзывы клиентов»
+const VERIFIED = { ru: 'Проверенная покупка', kg: 'Текшерилген сатып алуу', en: 'Verified purchase' }
+const DEMO_NOTE = { ru: 'Демо-отзывы учебного проекта', kg: 'Окуу долбоорунун демо-пикирлери', en: 'Demo reviews of a student project' }
+
 export function Reviews({ t, lang, onOpen }) {
   const avg = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
   return (
@@ -82,13 +86,20 @@ export function Reviews({ t, lang, onOpen }) {
               <blockquote>{r.text[lang]}</blockquote>
               <figcaption>
                 <span className="rev-av">{r.name[lang][0]}</span>
-                <span><strong>{r.name[lang]}</strong><small>{r.city[lang]}</small></span>
+                <span><strong>{r.name[lang]}</strong><small>{r.city[lang]} · {fmtDate(r.date, lang)}</small></span>
               </figcaption>
-              {p && <button className="rev-p" onClick={() => onOpen(p)}>{t('revBought')} {p.name}</button>}
+              {/* фото купленного товара — по нажатию открывается товар */}
+              {p && (
+                <button className="rev-p rev-prod" onClick={() => onOpen(p)}>
+                  <img src={p.img} alt="" loading="lazy" />
+                  <span><small className="rev-ok">✓ {VERIFIED[lang]}</small>{t('revBought')} {p.name}</span>
+                </button>
+              )}
             </motion.figure>
           )
         })}
       </div>
+      <p className="rev-demo">{DEMO_NOTE[lang]}</p>
     </section>
   )
 }

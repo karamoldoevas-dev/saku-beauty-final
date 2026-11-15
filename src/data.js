@@ -24,7 +24,7 @@ export const dict = {
     checkout: "Оформить заказ",
     continue: "Продолжить покупки",
     infoTitle: "Данные покупателя",
-    name: "Имя и фамилия",
+    name: "Имя",
     phone: "Телефон",
     address: "Адрес доставки",
     method: "Способ получения",
@@ -61,7 +61,7 @@ export const dict = {
     whyKick: "SAKU BEAUTY", whyTitle: "Почему выбирают нас",
     revKick: "Отзывы", revTitle: "Что говорят наши клиенты", revAvg: "средняя оценка",
     revCount: "довольных клиентов", revBought: "Купила:",
-    soundOn: "Включить звук", soundOff: "Выключить звук"
+    surname: "Фамилия", soundOn: "Включить звук", soundOff: "Выключить звук", musicOn: "Включить музыку", musicOff: "Выключить музыку", searchPh: "Найти: крем, помада, духи…", freeLeft: "Добавьте ещё {x}, и доставка будет бесплатной!", freeOk: "🎉 У вас бесплатная доставка!", alsoLike: "Вам также понравится", orderNote: "Комментарий к заказу", notePh: "Например: упакуйте как подарок", coupon: "Промокод", couponPh: "Введите промокод", apply: "Применить", couponOk: "Промокод применён: −10%", couponBad: "Такого промокода нет", discount: "Скидка", estTotal: "Итого (примерно)", shipLater: "Доставка рассчитывается при оформлении", keepShopping: "Продолжить покупки", askTitle: "Есть вопросы?", askHi: "Здравствуйте! Я помощник SAKU BEAUTY 🌸", askHi2: "Спросите о товарах, составе, доставке, оплате или о нас.", askPh: "Спросите что угодно…", askNote: "Демо-помощник: отвечает по информации с сайта.", askSend: "Отправить"
   },
   kg: {
     home: 'Башкы бет', shop: 'Дүкөн', collections: 'Коллекциялар', about: 'Биз жөнүндө', contact: 'Байланыш',
@@ -88,7 +88,7 @@ export const dict = {
     checkout: "Буйрутма берүү",
     continue: "Сатып алууну улантуу",
     infoTitle: "Сатып алуучунун маалыматы",
-    name: "Аты-жөнү",
+    name: "Аты",
     phone: "Телефон",
     address: "Жеткирүү дареги",
     method: "Алуу жолу",
@@ -125,7 +125,7 @@ export const dict = {
     whyKick: "SAKU BEAUTY", whyTitle: "Эмне үчүн бизди тандашат",
     revKick: "Пикирлер", revTitle: "Кардарларыбыз эмне дейт", revAvg: "орточо баа",
     revCount: "ыраазы кардар", revBought: "Сатып алган:",
-    soundOn: "Үндү күйгүзүү", soundOff: "Үндү өчүрүү"
+    surname: "Фамилиясы", soundOn: "Үндү күйгүзүү", soundOff: "Үндү өчүрүү", musicOn: "Музыканы күйгүзүү", musicOff: "Музыканы өчүрүү", searchPh: "Издөө: крем, помада, атыр…", freeLeft: "Дагы {x} кошуңуз — жеткирүү акысыз болот!", freeOk: "🎉 Сизде акысыз жеткирүү!", alsoLike: "Сизге дагы жагышы мүмкүн", orderNote: "Буйрутмага комментарий", notePh: "Мисалы: белек катары ороп бериңиз", coupon: "Промокод", couponPh: "Промокодду жазыңыз", apply: "Колдонуу", couponOk: "Промокод колдонулду: −10%", couponBad: "Мындай промокод жок", discount: "Арзандатуу", estTotal: "Жалпы (болжол менен)", shipLater: "Жеткирүү буйрутма берүүдө эсептелет", keepShopping: "Сатып алууну улантуу", askTitle: "Суроолоруңуз барбы?", askHi: "Саламатсызбы! Мен SAKU BEAUTY жардамчысымын 🌸", askHi2: "Товарлар, курамы, жеткирүү, төлөм же биз тууралуу сураңыз.", askPh: "Каалаганыңызды сураңыз…", askNote: "Демо-жардамчы: сайттагы маалымат боюнча жооп берет.", askSend: "Жөнөтүү"
   },
   en: {
     home: 'Home', shop: 'Shop', collections: 'Collections', about: 'About Us', contact: 'Contact',
@@ -152,7 +152,7 @@ export const dict = {
     checkout: "Checkout",
     continue: "Continue shopping",
     infoTitle: "Customer details",
-    name: "Full name",
+    name: "First name",
     phone: "Phone",
     address: "Delivery address",
     method: "Delivery method",
@@ -189,7 +189,7 @@ export const dict = {
     whyKick: "SAKU BEAUTY", whyTitle: "Why Choose Us",
     revKick: "Reviews", revTitle: "What our customers say", revAvg: "average rating",
     revCount: "happy customers", revBought: "Bought:",
-    soundOn: "Turn sound on", soundOff: "Turn sound off"
+    surname: "Last name", soundOn: "Turn sound on", soundOff: "Turn sound off", musicOn: "Turn music on", musicOff: "Turn music off", searchPh: "Search: cream, lipstick, perfume…", freeLeft: "Add {x} more to get free delivery!", freeOk: "🎉 You've got free delivery!", alsoLike: "You may also like", orderNote: "Order note", notePh: "For example: gift wrap, please", coupon: "Promo code", couponPh: "Enter promo code", apply: "Apply", couponOk: "Promo code applied: −10%", couponBad: "This promo code does not exist", discount: "Discount", estTotal: "Estimated total", shipLater: "Delivery is calculated at checkout", keepShopping: "Continue shopping", askTitle: "Have any questions?", askHi: "Hi! I'm the SAKU BEAUTY assistant 🌸", askHi2: "Ask about products, ingredients, delivery, payment or about us.", askPh: "Ask anything…", askNote: "Demo assistant: answers from the information on this site.", askSend: "Send"
   }
 }
 
@@ -220,9 +220,12 @@ export const products = [
     d: { ru: 'Масло для ванны с ароматом розы', kg: 'Роза жыттуу ванна майы', en: 'Rose-scented bath oil' } }
 ]
 
+// Контакты магазина — меняются только здесь (подвал сайта и ответы помощника)
+export const contact = { email: 'karamoldoevas@gmail.com', phone: '+996 708 072 558' }
+
 // Банки для демо-оплаты. Чтобы показать настоящий логотип: logo: '/banks/mbank.png'
 export const banks = [
-  { id: 'mbank', name: 'MBank', logo: '' },
-  { id: 'obank', name: 'O!Bank', logo: '' },
-  { id: 'simbank', name: 'Simbank', logo: '' }
+  { id: 'mbank', name: 'MBank', logo: '/banks/mbank.jpg' },
+  { id: 'obank', name: 'O!Bank', logo: '/banks/obank.png' },
+  { id: 'simbank', name: 'Simbank', logo: '/banks/simbank.png' }
 ]

@@ -4,6 +4,14 @@ import { X, Star, Heart, Minus, Plus, Check, Truck } from 'lucide-react'
 import { products } from '../data.js'
 import { details } from '../details.js'
 import Art from './Art.jsx'
+import { extra, off } from '../extra.js'
+import { productReviews, fmtDate } from '../reviews.js'
+
+const RV = {
+  ru: { title: 'Отзывы покупателей', ok: 'Проверенная покупка' },
+  kg: { title: 'Сатып алуучулардын пикирлери', ok: 'Текшерилген сатып алуу' },
+  en: { title: 'Customer reviews', ok: 'Verified purchase' },
+}
 
 const tabs = [['desc', 'pdDesc'], ['ing', 'pdIng'], ['ben', 'pdBen'], ['use', 'pdUse']]
 
@@ -12,7 +20,9 @@ export default function Product({ p, lang, t, money, wished, onWish, onAdd, onCl
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState('desc')
   const info = details[p.id]
-  const reviews = 38 + p.id * 17
+  const reviews = extra[p.id]?.rev || 38 + p.id * 17
+  const sale = off(p)
+  const list = productReviews(p)
   const more = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 3)
 
   // новый товар — сбрасываем количество и вкладку
@@ -46,7 +56,7 @@ export default function Product({ p, lang, t, money, wished, onWish, onAdd, onCl
               {[1, 2, 3, 4, 5].map(i => <Star key={i} size={16} fill={i <= Math.round(p.rating) ? 'currentColor' : 'none'} />)}
               <span>{p.rating} · {reviews} {t('pdReviews')}</span>
             </div>
-            <p className="pd-price">{money(p.price)} <small>· {info.vol}</small></p>
+            <p className="pd-price"><span className={sale ? 'sale' : ''}>{money(p.price)}</span> {sale > 0 && <s>{money(extra[p.id].old)}</s>} {sale > 0 && <em className="pd-off">−{sale}%</em>} <small>· {info.vol}</small></p>
             <p className="pd-lead">{p.d[lang]}</p>
 
             <div className="pd-tabs" role="tablist">
@@ -75,6 +85,22 @@ export default function Product({ p, lang, t, money, wished, onWish, onAdd, onCl
               </button>
             </div>
             <p className="pd-note"><Check size={15} /> {t('pdStock')} <Truck size={15} /> {t('pdShip')}</p>
+
+            {/* отзывы покупателей этого товара: имя, город, дата и время, оценка */}
+            <div className="pd-revs">
+              <h3>{RV[lang].title} <small>({reviews})</small></h3>
+              {list.map((r, i) => (
+                <div className="pd-rev" key={i}>
+                  <div className="pd-rev-top">
+                    <span className="rev-av">{r.who[lang][0]}</span>
+                    <span><b>{r.who[lang]}</b> · {r.who.city[lang]}<small>{fmtDate(r.date, lang)}</small></span>
+                    <span className="stars">{[1, 2, 3, 4, 5].map(k => <Star key={k} size={13} fill={k <= r.rating ? 'currentColor' : 'none'} />)}</span>
+                  </div>
+                  <p>{r.text[lang].replace('{p}', p.name)}</p>
+                  <small className="pd-rev-ok"><Check size={13} /> {RV[lang].ok}</small>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
