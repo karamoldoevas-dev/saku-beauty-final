@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { firebaseReady, googleSignIn, firebaseSignOut, onAuth } from '../firebase.js'
-import { ADMIN_EMAIL, watchAllOrders, watchAllReviews, setOrderStep, setReviewStatus, removeReview, removeOrder, watchShop, watchProducts, watchAllBookings, setBookingStatus, removeBooking, watchAllProductReviews, setProductReviewStatus, removeProductReview } from '../lux/cloud.js'
+import { ADMIN_EMAIL, watchAllOrders, syncOrderStatus, watchAllReviews, setOrderStep, setReviewStatus, removeReview, removeOrder, watchShop, watchProducts, watchAllBookings, setBookingStatus, removeBooking, watchAllProductReviews, setProductReviewStatus, removeProductReview } from '../lux/cloud.js'
 import { fmt, setShop, setDocs, loadCatalog } from '../lux/store.js'
 import { Sales, Products, SaveBar, useDraft } from './Shop.jsx'
 import { STEPS, stepOf, Title, Count, Stars, OrderRow, Bottle } from './parts.jsx'
@@ -52,7 +52,7 @@ export default function AdminApp() {
   useEffect(() => {
     if (!admin) return
     const fail = e => setErr(e?.code === 'permission-denied' ? 'Нет доступа к базе: проверьте, что правила firestore.rules опубликованы.' : 'База недоступна. Проверьте интернет и что Firestore включён (ADMIN.md).')
-    const a = watchAllOrders(setOrders, fail), b = watchAllReviews(setRevs, fail), d = watchAllProductReviews(setPrevs, () => {}), c = watchAllBookings(setBooks, () => {}) // бронь появится, когда правила базы опубликованы
+    const a = watchAllOrders(l => { setOrders(l); syncOrderStatus(l) }, fail), b = watchAllReviews(setRevs, fail), d = watchAllProductReviews(setPrevs, () => {}), c = watchAllBookings(setBooks, () => {}) // бронь появится, когда правила базы опубликованы
     return () => { a(); b(); c(); d() }
   }, [admin])
   useEffect(() => { loadCatalog() }, [])

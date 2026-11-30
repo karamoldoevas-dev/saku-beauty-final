@@ -85,6 +85,14 @@ service cloud.firestore {
       return o.uid == request.auth.uid && o.step == 3 && productId in o.pids;
     }
 
+    // Статус заказа без личных данных: посмотреть можно только зная номер документа, меняет только админ
+    match /orderStatus/{id} {
+      allow get: if true;
+      allow list, delete: if isAdmin();
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['step', 'at'])
+        && request.resource.data.step is int && request.resource.data.step >= 0 && request.resource.data.step <= 3;
+    }
+
     // Заказы
     match /orders/{id} {
       // заказать может любой покупатель (даже без входа), но только новый заказ со статусом «Принят»

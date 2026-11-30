@@ -1059,3 +1059,11 @@ body.day .psheet .leave button.go{color:#b81850;border-color:rgba(184,24,80,.35)
 /* в Playfair Display нет кыргызских ү, ө, ң — для кыргызского берём похожий шрифт, где они есть */
 html[lang=ky]{--serif:'Noto Serif Display',serif}
 .bwho img.rph{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+
+/* ===== уведомление о статусе заказа ===== */
+.otoast{position:fixed;z-index:95;top:calc(14px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;width:420px;max-width:calc(100vw - 20px);display:flex;gap:13px;padding:15px 46px 15px 15px;border-radius:20px;background:rgba(22,14,19,.98);border:1px solid rgba(240,208,138,.55);box-shadow:0 20px 60px rgba(0,0,0,.55);animation:otIn .6s cubic-bezier(.2,.8,.2,1)}@keyframes otIn{from{opacity:0;transform:translateY(-120%)}}
+.otoast .oi{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--gold);color:#241c22}.otoast .oi svg{width:23px;height:23px}
+.otoast b{font:700 1rem Manrope}.otoast p{color:var(--muted);font-size:.84rem;margin:3px 0 8px;overflow-wrap:anywhere}.otoast div button{border:0;background:none;padding:4px 0;color:var(--gold);font:700 .88rem Manrope;text-decoration:underline}
+.otoast .x{position:absolute;top:9px;right:9px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:var(--muted)}
+body.day .otoast{background:#fff;border-color:rgba(168,123,44,.5)}body.day .otoast div button{color:#8a5f16}body.day .otoast .x{background:rgba(36,28,34,.07)}
+@media print{.otoast{display:none!important}}

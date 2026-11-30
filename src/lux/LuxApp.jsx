@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { makeT } from './i18n.js'
 import { read, save, byId, setShop, useShop, setDocs, loadCatalog, setRatings } from './store.js'
 import { firebaseReady, googleSignIn, firebaseSignOut, onAuth } from '../firebase.js'
-import { cloudOn, isAdmin, sendReview, sendOrder, watchApproved, watchMyOrders, watchShop, watchProducts, watchProductReviews, watchMyProductReviews } from './cloud.js'
+import { cloudOn, isAdmin, sendReview, sendOrder, watchApproved, watchMyOrders, watchShop, watchProducts, watchProductReviews, watchMyProductReviews, watchOrderStatus } from './cloud.js'
 import DropBackground from './components/DropBackground.jsx'
 import Header from './components/Header.jsx'
 import BurgerPanel from './components/BurgerPanel.jsx'
@@ -25,6 +25,7 @@ import ProductModal from './components/ProductModal.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import CityPicker, { CITIES } from './components/CityPicker.jsx'
 import { ReviewAsk } from './components/ProductReviews.jsx'
+import OrderToast from './components/OrderToast.jsx'
 import Assistant from './components/Assistant.jsx'
 import useReveal from './useReveal.js'
 
@@ -88,9 +89,19 @@ export default function LuxApp() {
   }
   // статус своих заказов обновляется сам, когда админ его меняет
   useEffect(() => {
-    if (!fbUid) { setBought([]); return }
-    return watchMyOrders(cloud => { setBought(cloud.filter(o => (o.step || 0) === 3 && Array.isArray(o.pids))); setOrders(list => list.map(x => { const c = cloud.find(y => y.cloudId === x.cloudId || y.no === x.no); return c ? { ...x, cloudId: c.cloudId, step: c.step || 0 } : x })) }, () => {})
+    if (!fbUid) { setBought([]); setOrders(list => list.some(x => x.remote) ? list.filter(x => !x.remote) : list); return }
+    return watchMyOrders(cloud => { setBought(cloud.filter(o => (o.step || 0) === 3 && Array.isArray(o.pids))); setOrders(list => list.map(x => { const c = cloud.find(y => y.cloudId === x.cloudId || y.no === x.no); return c ? { ...x, cloudId: c.cloudId, step: c.step || 0 } : x }).concat(
+      // заказы этого же человека с другого устройства (после выхода убираются); о старых статусах не уведомляем
+      cloud.filter(c => Array.isArray(c.items) && !list.some(x => x.cloudId === c.cloudId || x.no === c.no)).map(({ createdAt, uid, ...c }) => ({ ...c, remote: true, seen: c.step || 0 }))
+    ).sort((a, b) => new Date(b.at) - new Date(a.at))) }, () => {})
   }, [fbUid])
+  // заказ без входа: следим за статусом по номеру документа (последние 10 недоставленных)
+  const track = orders.filter(o => o.cloudId && (o.step || 0) < 3).slice(0, 10).map(o => o.cloudId).join()
+  useEffect(() => {
+    if (!track) return
+    return watchOrderStatus(track.split(','), (id, step) => setOrders(list => list.some(x => x.cloudId === id && (x.step || 0) !== step) ? list.map(x => (x.cloudId === id ? { ...x, step } : x)) : list))
+  }, [track])
+  const seenOrder = no => setOrders(list => list.map(x => (x.no === no ? { ...x, seen: x.step || 0 } : x)))
   // ---- отзывы о товарах: опубликованные видят все, свои — только сам покупатель ----
   const [prodRevs, setProdRevs] = useState([]), [myRevs, setMyRevs] = useState(null)
   useEffect(() => watchProductReviews(l => { setProdRevs(l); setRatings(l) }, () => {}), [])
@@ -176,6 +187,7 @@ export default function LuxApp() {
       onUser={u => setUser({ provider: u.phone ? 'phone' : 'email', ...u })}
       onAdmin={isAdmin(user) ? () => window.open('/admin.html', '_blank') : null} />
     <ErrorBoundary small><Assistant t={t} lang={lang} user={user} cart={{ n: cartCount, sum: cartSum }} orders={orders} onOpen={setView} onAdd={add} /></ErrorBoundary>
+    <OrderToast orders={orders} lang={lang} closeLabel={t('close')} onSeen={seenOrder} onOpen={i => { setCartOpen(false); setView(null); setReceipt(i) }} />
     <ReviewAsk todo={toReview} user={user} lang={lang} t={t} />
     <RatePrompt t={t} mineCount={mine.length} onPick={n => { setRatePreset({ n }); document.getElementById('rate')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }} />
     <BottomNav t={t} user={user} cartCount={cartCount} onHome={toTop}
