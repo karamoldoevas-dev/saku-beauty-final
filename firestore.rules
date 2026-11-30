@@ -85,22 +85,14 @@ service cloud.firestore {
       return o.uid == request.auth.uid && o.step == 3 && productId in o.pids;
     }
 
-    // Статус заказа без личных данных: посмотреть можно только зная номер документа, меняет только админ
-    match /orderStatus/{id} {
-      allow get: if true;
-      allow list, delete: if isAdmin();
-      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['step', 'at'])
-        && request.resource.data.step is int && request.resource.data.step >= 0 && request.resource.data.step <= 3;
-    }
-
     // Заказы
     match /orders/{id} {
-      // заказать может любой покупатель (даже без входа), но только новый заказ со статусом «Принят»
+      // заказать может только вошедший покупатель, от своего имени, и только новый заказ со статусом «Принят»
       allow create: if request.resource.data.step == 0
         && request.resource.data.total is number && request.resource.data.total > 0
         && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 50
         && (!('pids' in request.resource.data) || (request.resource.data.pids is list && request.resource.data.pids.size() <= request.resource.data.items.size()))
-        && (request.resource.data.uid == null || (request.auth != null && request.resource.data.uid == request.auth.uid));
+        && request.auth != null && request.resource.data.uid == request.auth.uid;
       // свой заказ видит покупатель, все заказы — админ
       allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
       // менять статус (Собираем → В пути → Доставлен) и удалять — только админ

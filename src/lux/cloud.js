@@ -36,9 +36,9 @@ export const setReviewStatus = (id, status) => updateDoc(doc(db, 'reviews', id),
 export const removeReview = id => deleteDoc(doc(db, 'reviews', id))
 
 // ---------- заказы ----------
-// заказ сохраняется в базу, чтобы магазин его увидел; покупатель без входа тоже может заказать
+// заказ сохраняется в базу, чтобы магазин его увидел; заказать может только вошедший покупатель
 export async function sendOrder(o) {
-  if (!db) throw new Error('no-db')
+  if (!db || !uid()) throw new Error('no-auth')
   const ref = await addDoc(collection(db, 'orders'), { ...o, uid: uid(), step: 0, createdAt: serverTimestamp() })
   return ref.id
 }
@@ -52,24 +52,8 @@ export function watchAllOrders(cb, onErr) {
   if (!db) return () => {}
   return onSnapshot(query(collection(db, 'orders'), orderBy('createdAt', 'desc')), s => cb(s.docs.map(d => ({ cloudId: d.id, ...d.data() }))), onErr)
 }
-// Статус лежит ещё и отдельно, без имени, телефона и адреса: его видит и тот, кто заказал без входа (по номеру документа)
-const putStatus = (id, step) => setDoc(doc(db, 'orderStatus', id), { step, at: serverTimestamp() })
-export async function setOrderStep(id, step) {
-  await updateDoc(doc(db, 'orders', id), { step })
-  await putStatus(id, step).catch(() => {})
-}
-// админка один раз за сеанс выравнивает статусы заказов, изменённых раньше
-const synced = {}
-export function syncOrderStatus(orders) {
-  for (const o of orders.slice(0, 40)) if (o.step > 0 && synced[o.cloudId] !== o.step) { synced[o.cloudId] = o.step; putStatus(o.cloudId, o.step).catch(() => {}) }
-}
-// клиент следит за статусом своих заказов: cb(номер документа, шаг)
-export function watchOrderStatus(ids, cb) {
-  if (!db) return () => {}
-  const off = ids.map(id => onSnapshot(doc(db, 'orderStatus', id), s => { if (s.exists()) cb(id, s.data().step || 0) }, () => {}))
-  return () => off.forEach(f => f())
-}
-export const removeOrder = async id => { await deleteDoc(doc(db, 'orders', id)); await deleteDoc(doc(db, 'orderStatus', id)).catch(() => {}) } // только админ (например, тестовый или ошибочный заказ)
+export const setOrderStep = (id, step) => updateDoc(doc(db, 'orders', id), { step })
+export const removeOrder = id => deleteDoc(doc(db, 'orders', id)) // только админ (например, тестовый или ошибочный заказ)
 
 // ---------- цены, акции и наличие (меняет только админ, читают все) ----------
 export function watchShop(cb, onErr) {

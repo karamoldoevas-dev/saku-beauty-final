@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { makeT } from './i18n.js'
 import { read, save, byId, setShop, useShop, setDocs, loadCatalog, setRatings } from './store.js'
-import { firebaseReady, googleSignIn, firebaseSignOut, onAuth } from '../firebase.js'
-import { cloudOn, isAdmin, sendReview, sendOrder, watchApproved, watchMyOrders, watchShop, watchProducts, watchProductReviews, watchMyProductReviews, watchOrderStatus } from './cloud.js'
+import { firebaseReady, googleSignIn, firebaseSignOut, onAuth, person } from '../firebase.js'
+import { cloudOn, isAdmin, sendReview, sendOrder, watchApproved, watchMyOrders, watchShop, watchProducts, watchProductReviews, watchMyProductReviews } from './cloud.js'
 import DropBackground from './components/DropBackground.jsx'
 import Header from './components/Header.jsx'
 import BurgerPanel from './components/BurgerPanel.jsx'
@@ -58,7 +58,17 @@ export default function LuxApp() {
   const signOut = () => { firebaseSignOut(); setUser(null) }
   // вход в самой базе Firebase (нужен, чтобы база знала, чей это отзыв или заказ)
   const [fbUid, setFbUid] = useState(null)
-  useEffect(() => onAuth(u => setFbUid(u ? u.uid : null)), [])
+  useEffect(() => {
+    if (!firebaseReady) return
+    let first = true
+    return onAuth(u => {
+      setFbUid(u ? u.uid : null)
+      if (!u) setUser(null) // имя, запомненное браузером, без настоящего входа не показываем
+      // новый покупатель по номеру сначала пишет имя — его поставит сама форма входа
+      else if (first || u.displayName || u.email) setUser(p => (p?.uid === u.uid && p.name ? p : { ...person(u), name: person(u).name || u.phoneNumber || 'SAKU' }))
+      first = false
+    })
+  }, [])
 
   // ---- корзина, избранное, оттенки — те же ключи, что у старого сайта ----
   const [cart, setCart] = useState(() => read('saku-cart', {}))
@@ -95,12 +105,6 @@ export default function LuxApp() {
       cloud.filter(c => Array.isArray(c.items) && !list.some(x => x.cloudId === c.cloudId || x.no === c.no)).map(({ createdAt, uid, ...c }) => ({ ...c, remote: true, seen: c.step || 0 }))
     ).sort((a, b) => new Date(b.at) - new Date(a.at))) }, () => {})
   }, [fbUid])
-  // заказ без входа: следим за статусом по номеру документа (последние 10 недоставленных)
-  const track = orders.filter(o => o.cloudId && (o.step || 0) < 3).slice(0, 10).map(o => o.cloudId).join()
-  useEffect(() => {
-    if (!track) return
-    return watchOrderStatus(track.split(','), (id, step) => setOrders(list => list.some(x => x.cloudId === id && (x.step || 0) !== step) ? list.map(x => (x.cloudId === id ? { ...x, step } : x)) : list))
-  }, [track])
   const seenOrder = no => setOrders(list => list.map(x => (x.no === no ? { ...x, seen: x.step || 0 } : x)))
   // ---- отзывы о товарах: опубликованные видят все, свои — только сам покупатель ----
   const [prodRevs, setProdRevs] = useState([]), [myRevs, setMyRevs] = useState(null)
@@ -131,7 +135,10 @@ export default function LuxApp() {
   const closeCart = useCallback(() => setCartOpen(false), [])
   const closeSheet = useCallback(() => setSheet(false), [])
   const openCart = () => setCartOpen(true)
-  const openProfile = () => setSheet(true)
+  const [wantOrder, setWantOrder] = useState(false) // нажал «Оформить» без входа — после входа вернём в корзину
+  const needLogin = () => { setCartOpen(false); setWantOrder(true); setSheet(true) }
+  useEffect(() => { if (user && wantOrder) { setWantOrder(false); setSheet(false); setCartOpen(true) } }, [user, wantOrder])
+  const openProfile = () => { setWantOrder(false); setSheet(true) }
 
   // ---- отзывы о магазине, которые клиент оставил сам (пока в браузере; на шаге 5 — в Firebase) ----
   const [mine, setMine] = useState(() => read('saku-site-reviews', []))
@@ -178,10 +185,10 @@ export default function LuxApp() {
 
     <ErrorBoundary small><ProductModal p={view} onClose={closeView} onPick={setView} t={t} lang={lang} wished={!!view && wish.includes(view.id)} onWish={toggleWish} onAdd={add} user={user} list={prodRevs} myRevs={myRevs || []} todo={view ? toReview.find(x => x.productId === view.id) : null} bookings={bookings} onBook={b => setBookings(l => [b, ...l.filter(x => x.until > Date.now())])} shade={view ? shades[view.id] : null} /></ErrorBoundary>
     <PageModal page={page} setPage={setPage} t={t} lang={lang} />
-    <CartDrawer open={cartOpen} onClose={closeCart} t={t} lang={lang} cart={cart} shades={shades} setQty={setQty} user={user} onOrder={onOrder} place={place} />
+    <CartDrawer open={cartOpen} onClose={closeCart} t={t} lang={lang} cart={cart} shades={shades} setQty={setQty} user={user} onLogin={firebaseReady && !user ? needLogin : null} onOrder={onOrder} place={place} />
     <CityPicker open={cityOpen} place={place} lang={lang} onPick={setPlace} onClose={closeCity} closeLabel={t('close')} />
     <ReceiptModal view={receipt} setView={setReceipt} orders={orders} t={t} toReview={toReview} onReview={id => { setReceipt(null); setView(byId[id]); setTimeout(() => document.getElementById('pdrevs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 500) }} />
-    <ProfileSheet open={sheet} onClose={closeSheet} t={t} lang={lang} setLang={setLang} user={user} canSignIn={firebaseReady}
+    <ProfileSheet why={wantOrder} open={sheet} onClose={closeSheet} t={t} lang={lang} setLang={setLang} user={user} canSignIn={firebaseReady}
       onSignIn={() => { setSheet(false); signIn() }} onSignOut={signOut} cartCount={cartCount} cartSum={cartSum} wishCount={wish.length}
       ordersCount={orders.length} onOrders={() => setReceipt('list')} onCart={openCart} onWish={() => pickCat('wish')} onQuiz={() => scrollTo$('quiz')}
       onUser={u => setUser({ provider: u.phone ? 'phone' : 'email', ...u })}

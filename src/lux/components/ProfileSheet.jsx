@@ -9,7 +9,7 @@ const I = p => <svg className="i" viewBox="0 0 24 24">{p}</svg>
 
 // Профиль-шторка: фото, имя, почта, сколько в корзине и избранном, «Мои заказы», выбор языка, «Выйти».
 // Гостю — вход по номеру, через Google или по почте. На компьютере — карточка справа сверху, на телефоне — шторка снизу.
-export default function ProfileSheet({ open, onClose, t, lang, setLang, user, canSignIn, onSignIn, onSignOut, cartCount, cartSum, wishCount, ordersCount, onOrders, onCart, onWish, onQuiz, onAdmin, onUser }) {
+export default function ProfileSheet({ why, open, onClose, t, lang, setLang, user, canSignIn, onSignIn, onSignOut, cartCount, cartSum, wishCount, ordersCount, onOrders, onCart, onWish, onQuiz, onAdmin, onUser }) {
   const [mail, setMail] = useState(false) // показать форму почты
   const [leave, setLeave] = useState(false) // предупреждение перед выходом
   useEffect(() => { if (!open) { setMail(false); setLeave(false) } }, [open])
@@ -41,7 +41,7 @@ export default function ProfileSheet({ open, onClose, t, lang, setLang, user, ca
         </div>
         {langs}
       </> : <>
-        <h4>{t('pIn')}</h4><p>{t('pInText')}</p>
+        <h4>{t('pIn')}</h4><p>{t(why ? 'pInOrder' : 'pInText')}</p>
         {canSignIn && open && <><PhoneForm lang={lang} onUser={u => { onUser(u); onClose() }} /><div className="emor phor"><span>{t('pOr')}</span></div></>}
         {canSignIn ? <button className="gbtn" onClick={onSignIn}>{GOOGLE}{t('pGoogle')}</button> : <p className="demo">{t('pNoGoogle')}</p>}
         {canSignIn && !mail && <button type="button" className="mailbtn" onClick={() => setMail(true)}>{I(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>)}{t('pMail')}</button>}

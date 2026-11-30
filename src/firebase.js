@@ -29,7 +29,7 @@ export async function googleSignIn() {
 }
 
 // Вход и регистрация по почте и паролю
-const person = u => ({ name: u.displayName || (u.email || '').split('@')[0], email: u.email || '', phone: u.phoneNumber || '', photo: u.photoURL, uid: u.uid })
+export const person = u => ({ name: u.displayName || (u.email || '').split('@')[0], email: u.email || '', phone: u.phoneNumber || '', photo: u.photoURL, uid: u.uid })
 export async function emailSignUp(name, email, pass) {
   const { user } = await createUserWithEmailAndPassword(auth, email, pass)
   await updateProfile(user, { displayName: name })

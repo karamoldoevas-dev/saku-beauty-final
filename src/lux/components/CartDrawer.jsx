@@ -9,7 +9,7 @@ import { placeName } from './CityPicker.jsx'
 const PAYS = ['mbank', 'optima', 'elcart', 'card', 'cash']
 const FREE_FROM = 1000, COURIER = 300
 
-export default function CartDrawer({ open, onClose, t, lang, cart, shades, setQty, user, onOrder, place }) {
+export default function CartDrawer({ open, onClose, t, lang, cart, shades, setQty, user, onLogin, onOrder, place }) {
   const [step, setStep] = useState('cart') // cart | checkout
   const [how, setHow] = useState('courier'), [pay, setPay] = useState(0)
   const [form, setForm] = useState({ name: '', phone: '', addr: '' }), [bad, setBad] = useState({})
@@ -39,6 +39,7 @@ export default function CartDrawer({ open, onClose, t, lang, cart, shades, setQt
   const set = k => e => { setForm(f => ({ ...f, [k]: e.target.value })); setBad(b => ({ ...b, [k]: false })) }
 
   const doPay = () => {
+    if (onLogin) return onLogin()
     const b = { name: !form.name.trim(), phone: form.phone.replace(/\D/g, '').length < 9, addr: how === 'courier' && !form.addr.trim() }
     setBad(b); if (b.name || b.phone || b.addr || !ids.length) return
     setBusy(true)
@@ -102,7 +103,7 @@ export default function CartDrawer({ open, onClose, t, lang, cart, shades, setQt
         <p className="demo">{t('demo')}</p>
       </div>
       <div className="df"><div className="t"><span>{t('cTotal')}</span><span>{som(sub)}</span></div>
-        <button className="mag gold" disabled={!count} onClick={() => setStep('checkout')}>{t('cCheckout')}</button></div>
+        <button className="mag gold" disabled={!count} onClick={() => (onLogin ? onLogin() : setStep('checkout'))}>{t('cCheckout')}</button></div>
     </aside>
   </>
 }
