@@ -14,7 +14,9 @@ const config = {
 
 export const firebaseReady = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId)
 
-const app = firebaseReady ? initializeApp(config) : null
+// у админки свой отдельный вход: если на сайте войти другим аккаунтом, из админки не выбросит (и наоборот)
+const onAdminPage = typeof location !== 'undefined' && location.pathname.includes('/admin')
+const app = firebaseReady ? (onAdminPage ? initializeApp(config, 'saku-admin') : initializeApp(config)) : null
 export const auth = app ? getAuth(app) : null
 export const db = app ? getFirestore(app) : null // база: отзывы о магазине и заказы
 
