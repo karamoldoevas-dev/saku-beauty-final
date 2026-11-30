@@ -187,7 +187,7 @@ export default function LuxApp() {
     <PageModal page={page} setPage={setPage} t={t} lang={lang} />
     <CartDrawer open={cartOpen} onClose={closeCart} t={t} lang={lang} cart={cart} shades={shades} setQty={setQty} user={user} onLogin={firebaseReady && !user ? needLogin : null} onOrder={onOrder} place={place} />
     <CityPicker open={cityOpen} place={place} lang={lang} onPick={setPlace} onClose={closeCity} closeLabel={t('close')} />
-    <ReceiptModal view={receipt} setView={setReceipt} orders={orders} t={t} toReview={toReview} onReview={id => { setReceipt(null); setView(byId[id]); setTimeout(() => document.getElementById('pdrevs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 500) }} />
+    <ReceiptModal view={receipt} setView={setReceipt} orders={orders} t={t} lang={lang} toReview={toReview} onReview={id => { setReceipt(null); setView(byId[id]); setTimeout(() => document.getElementById('pdrevs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 500) }} />
     <ProfileSheet why={wantOrder} open={sheet} onClose={closeSheet} t={t} lang={lang} setLang={setLang} user={user} canSignIn={firebaseReady}
       onSignIn={() => { setSheet(false); signIn() }} onSignOut={signOut} cartCount={cartCount} cartSum={cartSum} wishCount={wish.length}
       ordersCount={orders.length} onOrders={() => setReceipt('list')} onCart={openCart} onWish={() => pickCat('wish')} onQuiz={() => scrollTo$('quiz')}

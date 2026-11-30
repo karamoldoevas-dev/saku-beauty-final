@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { fmt, byId } from '../store.js'
+import { saveReceipt } from '../receiptFile.js'
 
 const money = n => (+n || 0).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ /g, ' ')
 const dt = iso => { const d = new Date(iso); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) }
@@ -39,7 +40,7 @@ export function PaperReceipt({ o, t }) {
 }
 
 // Окно: либо один чек (со шкалой статуса), либо список «Мои заказы»
-export default function ReceiptModal({ view, setView, orders, t, toReview = [], onReview }) {
+export default function ReceiptModal({ view, setView, orders, t, lang, toReview = [], onReview }) {
   useEffect(() => {
     if (!view) return
     const esc = e => e.key === 'Escape' && setView(null)
@@ -60,7 +61,7 @@ export default function ReceiptModal({ view, setView, orders, t, toReview = [], 
           <StatusTrack o={o} t={t} />
           <PaperReceipt o={o} t={t} key={o.no} />
           {toReview.some(x => x.orderId === o.cloudId) && <div className="rcrev"><b>{t('rvWait')}</b>{toReview.filter(x => x.orderId === o.cloudId && byId[x.productId]).map(x => <button key={x.productId} onClick={() => onReview(x.productId)}>{byId[x.productId].name}<span>{t('rvLeave')}</span></button>)}</div>}
-          <div className="bar"><button className="pri" onClick={() => print()}>{t('print')}</button>
+          <div className="bar"><button className="pri" onClick={() => saveReceipt(o, lang, t('pickup'))}>{t('print')}</button>
             {orders.length > 1 && <button onClick={() => setView('list')}>{t('allOrders')}</button>}
             <button onClick={() => setView(null)}>{t('close')}</button></div>
         </> : null}
