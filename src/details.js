@@ -1,3 +1,4 @@
+import { details2 } from './catalog2.js'
 // Подробная информация о товарах для страницы товара.
 // vol — объём/вес, long — описание, ing — состав, ben — польза (3 пункта), use — как применять.
 export const details = {
@@ -278,3 +279,6 @@ export const details = {
     }
   }
 }
+
+// подробности для 28 новых товаров (catalog2.js)
+Object.assign(details, details2)

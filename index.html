@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a0709" />
     <title>SAKU BEAUTY — косметика, парфюмерия и уход | Бишкек</title>
 
     <!-- Для поиска Google: описание и ключевые слова -->
@@ -28,19 +28,11 @@
 
     <!-- Иконка во вкладке браузера -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      // Ставим тему устройства (день/ночь) ещё до загрузки React, чтобы ночью не было белой вспышки
-      try {
-        var th = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        document.documentElement.dataset.theme = th
-        document.querySelector('meta[name="theme-color"]').content = th === 'dark' ? '#000000' : '#ffffff'
-      } catch (e) {}
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Manrope:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/lux/main.jsx"></script>
   </body>
 </html>

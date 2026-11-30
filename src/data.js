@@ -1,3 +1,4 @@
+import { products2 } from './catalog2.js'
 export const dict = {
   ru: {
     home: 'Главная', shop: 'Магазин', collections: 'Коллекции', about: 'О нас', contact: 'Контакты',
@@ -54,7 +55,7 @@ export const dict = {
     paidDemo: "Оплачен (демо)",
     pdDesc: "Описание", pdIng: "Состав", pdBen: "Польза", pdUse: "Как применять",
     pdVol: "Объём", pdQty: "Количество", pdReviews: "отзывов", pdMore: "Вам также понравится",
-    pdStock: "В наличии", pdShip: "Бесплатная доставка от 8 000 сом", pdOpen: "Подробнее о товаре",
+    pdStock: "В наличии", pdShip: "Бесплатная доставка от 1 000 сом", pdOpen: "Подробнее о товаре",
     pdAddN: "Добавить в корзину", pdWishAdd: "В избранное", pdWishOn: "В избранном",
     tagHit: "Хит", bestKick: "Выбор покупателей", bestTitle: "Хиты продаж",
     newKick: "Только что в SAKU", newTitle: "Новинки", seeAll: "Смотреть все",
@@ -118,7 +119,7 @@ export const dict = {
     paidDemo: "Төлөндү (демо)",
     pdDesc: "Сүрөттөмө", pdIng: "Курамы", pdBen: "Пайдасы", pdUse: "Кантип колдонуу керек",
     pdVol: "Көлөмү", pdQty: "Саны", pdReviews: "пикир", pdMore: "Сизге дагы жагышы мүмкүн",
-    pdStock: "Сатыкта бар", pdShip: "8 000 сомдон акысыз жеткирүү", pdOpen: "Товар тууралуу толугураак",
+    pdStock: "Сатыкта бар", pdShip: "1 000 сомдон акысыз жеткирүү", pdOpen: "Товар тууралуу толугураак",
     pdAddN: "Себетке кошуу", pdWishAdd: "Тандалмаларга", pdWishOn: "Тандалмаларда",
     tagHit: "Хит", bestKick: "Кардарлардын тандоосу", bestTitle: "Эң көп сатылгандар",
     newKick: "SAKU дүкөнүндө жаңы гана", newTitle: "Жаңы продуктылар", seeAll: "Баарын көрүү",
@@ -182,7 +183,7 @@ export const dict = {
     paidDemo: "Paid (demo)",
     pdDesc: "Description", pdIng: "Ingredients", pdBen: "Benefits", pdUse: "How to use",
     pdVol: "Size", pdQty: "Quantity", pdReviews: "reviews", pdMore: "You may also like",
-    pdStock: "In stock", pdShip: "Free delivery from 8,000 KGS", pdOpen: "Product details",
+    pdStock: "In stock", pdShip: "Free delivery from 1,000 KGS", pdOpen: "Product details",
     pdAddN: "Add to cart", pdWishAdd: "Add to wishlist", pdWishOn: "In wishlist",
     tagHit: "Best seller", bestKick: "Customer favourites", bestTitle: "Best Sellers",
     newKick: "Just arrived at SAKU", newTitle: "New Arrivals", seeAll: "View all",
@@ -194,34 +195,34 @@ export const dict = {
 }
 
 export const products = [
-  { id: 1, cat: 'skincare', name: 'Rose Dew Serum', img: '/photos/rose-dew-serum.jpg', price: 5990, rating: 4.9, kind: 'dropper', c1: '#f4b6c6', c2: '#b8456b',
+  { id: 1, cat: 'skincare', name: 'Rose Dew Serum', img: '/photos/rose-dew-serum.jpg', price: 1290, rating: 4.9, kind: 'dropper', c1: '#f4b6c6', c2: '#b8456b',
     d: { ru: 'Сыворотка с розовой водой для сияния кожи', kg: 'Теринин жаркыроосу үчүн роза суусу кошулган сыворотка', en: 'Rose-water serum for a radiant glow' } },
-  { id: 2, cat: 'skincare', name: 'Velvet Night Cream', img: '/photos/velvet-night-cream.jpg', price: 6490, rating: 4.8, kind: 'jar', c1: '#ead7bb', c2: '#8a2a45',
+  { id: 2, cat: 'skincare', name: 'Velvet Night Cream', img: '/photos/velvet-night-cream.jpg', price: 1489, rating: 4.8, kind: 'jar', c1: '#ead7bb', c2: '#8a2a45',
     d: { ru: 'Ночной крем для глубокого увлажнения', kg: 'Терең нымдандыруучу түнкү крем', en: 'Night cream for deep hydration' } },
-  { id: 3, cat: 'skincare', name: 'Silk Cleansing Milk', img: '/photos/silk-cleansing-milk.jpg', pos: '72% center', price: 2790, rating: 4.6, kind: 'pump', c1: '#f6e3da', c2: '#c98a7a',
+  { id: 3, cat: 'skincare', name: 'Silk Cleansing Milk', img: '/photos/silk-cleansing-milk.jpg', pos: '72% center', price: 689, rating: 4.6, kind: 'pump', c1: '#f6e3da', c2: '#c98a7a',
     d: { ru: 'Нежное молочко для снятия макияжа', kg: 'Макияжды акырын тазалаган сүт', en: 'Gentle milk to remove makeup' } },
-  { id: 4, cat: 'makeup', name: 'Velvet Lip Rouge', img: '/photos/velvet-lip-rouge.jpg', price: 3290, rating: 4.9, kind: 'lipstick', c1: '#8e1f3d', c2: '#2a1a1f',
+  { id: 4, cat: 'makeup', name: 'Velvet Lip Rouge', img: '/photos/velvet-lip-rouge.jpg', price: 749, rating: 4.9, kind: 'lipstick', c1: '#8e1f3d', c2: '#2a1a1f',
     d: { ru: 'Бархатная помада с насыщенным цветом', kg: 'Бархат сымал, бай түстөгү помада', en: 'Velvet lipstick with rich colour' } },
-  { id: 5, cat: 'makeup', name: 'Blush Petal Palette', img: '/photos/blush-petal-palette.jpg', price: 4590, rating: 4.7, kind: 'palette', c1: '#f2a9bb', c2: '#c9867a',
+  { id: 5, cat: 'makeup', name: 'Blush Petal Palette', img: '/photos/blush-petal-palette.jpg', price: 1119, rating: 4.7, kind: 'palette', c1: '#f2a9bb', c2: '#c9867a',
     d: { ru: 'Палетка румян в оттенках розы', kg: 'Роза түстөрүндөгү румяна палитрасы', en: 'Blush palette in rose shades' } },
-  { id: 6, cat: 'makeup', name: 'Lash Noir Mascara', img: '/photos/lash-noir-mascara.jpg', price: 2490, rating: 4.6, kind: 'tube', c1: '#2a1a1f', c2: '#b8456b',
+  { id: 6, cat: 'makeup', name: 'Lash Noir Mascara', img: '/photos/lash-noir-mascara.jpg', price: 309, rating: 4.6, kind: 'tube', c1: '#2a1a1f', c2: '#b8456b',
     d: { ru: 'Тушь для объёма и длины ресниц', kg: 'Кирпикке көлөм жана узундук берүүчү тушь', en: 'Mascara for volume and length' } },
-  { id: 7, cat: 'makeup', name: 'Champagne Glow Highlighter', img: '/photos/champagne-glow-highlighter.jpg', price: 3590, rating: 4.8, kind: 'compact', c1: '#efd9b0', c2: '#c4a36b',
+  { id: 7, cat: 'makeup', name: 'Champagne Glow Highlighter', img: '/photos/champagne-glow-highlighter.jpg', price: 869, rating: 4.8, kind: 'compact', c1: '#efd9b0', c2: '#c4a36b',
     d: { ru: 'Хайлайтер с шампанским сиянием', kg: 'Шампан жаркыраган хайлайтер', en: 'Highlighter with a champagne glow' } },
-  { id: 8, cat: 'perfume', name: 'Eau de Saku No.1', img: '/photos/eau-de-saku-no1.jpg', price: 10500, rating: 4.9, kind: 'perfume', c1: '#f3c1cf', c2: '#8e1f3d',
+  { id: 8, cat: 'perfume', name: 'Eau de Saku No.1', img: '/photos/eau-de-saku-no1.jpg', price: 2389, rating: 4.9, kind: 'perfume', c1: '#f3c1cf', c2: '#8e1f3d',
     d: { ru: 'Цветочный аромат с нотами розы и пиона', kg: 'Роза менен пион нотасындагы гүл жыты', en: 'Floral scent with rose and peony notes' } },
-  { id: 9, cat: 'perfume', name: 'Amber Night Parfum', img: '/photos/amber-night-parfum.jpg', pos: 'center 68%', price: 11900, rating: 4.8, kind: 'flask', c1: '#5a1f33', c2: '#d8b98a',
+  { id: 9, cat: 'perfume', name: 'Amber Night Parfum', img: '/photos/amber-night-parfum.jpg', pos: 'center 68%', price: 2549, rating: 4.8, kind: 'flask', c1: '#5a1f33', c2: '#d8b98a',
     d: { ru: 'Тёплый вечерний аромат с амброй и ванилью', kg: 'Амбра менен ванилдүү жылуу кечки жыт', en: 'Warm evening scent of amber and vanilla' } },
-  { id: 10, cat: 'perfume', name: 'Petal Mist', img: '/photos/petal-mist.jpg', price: 3990, rating: 4.5, kind: 'spray', c1: '#f9d6df', c2: '#c9486e',
+  { id: 10, cat: 'perfume', name: 'Petal Mist', img: '/photos/petal-mist.jpg', price: 989, rating: 4.5, kind: 'spray', c1: '#f9d6df', c2: '#c9486e',
     d: { ru: 'Лёгкий парфюмированный спрей для тела', kg: 'Дене үчүн жеңил атыр спрейи', en: 'Light fragrance mist for the body' } },
-  { id: 11, cat: 'body', name: 'Silk Body Butter', img: '/photos/silk-body-butter.jpg', price: 3190, rating: 4.7, kind: 'tin', c1: '#f3dfc8', c2: '#b7794f',
+  { id: 11, cat: 'body', name: 'Silk Body Butter', img: '/photos/silk-body-butter.jpg', price: 719, rating: 4.7, kind: 'tin', c1: '#f3dfc8', c2: '#b7794f',
     d: { ru: 'Баттер для тела с маслом ши', kg: 'Ши майы кошулган дене баттери', en: 'Body butter with shea' } },
-  { id: 12, cat: 'body', name: 'Rose Bath Oil', img: '/photos/rose-bath-oil.jpg', price: 3890, rating: 4.6, kind: 'bottle', c1: '#e9b4a6', c2: '#7a1f3d',
-    d: { ru: 'Масло для ванны с ароматом розы', kg: 'Роза жыттуу ванна майы', en: 'Rose-scented bath oil' } }
+  { id: 12, cat: 'body', name: 'Rose Bath Oil', img: '/photos/rose-bath-oil.jpg', price: 829, rating: 4.6, kind: 'bottle', c1: '#e9b4a6', c2: '#7a1f3d',
+    d: { ru: 'Масло для ванны с ароматом розы', kg: 'Роза жыттуу ванна майы', en: 'Rose-scented bath oil' } },
+  ...products2 // ещё 28 товаров (catalog2.js) — всего 40
 ]
 
 // Контакты магазина — меняются только здесь (подвал сайта и ответы помощника)
-export const contact = { email: 'karamoldoevas@gmail.com', phone: '+996 708 072 558' }
 
 // Банки для демо-оплаты. Чтобы показать настоящий логотип: logo: '/banks/mbank.png'
 export const banks = [
