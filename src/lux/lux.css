@@ -1086,3 +1086,48 @@ body.day .atoast{background:#fff;border-color:rgba(168,123,44,.5)}body.day .atoa
 .hadd.ok,.slide button.ok,.lcard .la.ok{background:#7fd6a2}
 .ci .q button:disabled,.pdqty button:disabled{opacity:.4}.ci .q .mx{margin-left:4px;font-size:.74rem;color:var(--muted)}
 .atoast .lk span{white-space:nowrap}
+
+/* ===== тест «Какой у вас тип кожи?»: капли с фактурой кожи и один мягкий свет ===== */
+.qbox{position:relative;overflow:hidden;isolation:isolate}
+.qbox::before{content:'';position:absolute;z-index:-1;width:120%;aspect-ratio:1;left:-10%;top:-70%;border-radius:50%;background:radial-gradient(closest-side,var(--qc,#f0d08a),transparent 72%);opacity:.07;transition:opacity .7s}
+.qbox.lit::before{opacity:.26}
+.qstep{animation:qIn .55s cubic-bezier(.2,.8,.2,1)}@keyframes qIn{from{opacity:0;transform:translateX(26px)}}
+.qn{display:block;color:var(--gold);font:700 .74rem Manrope;letter-spacing:.14em;margin-bottom:6px}
+.qbox h3{font:500 1.85rem/1.15 var(--serif);margin-bottom:20px;background:linear-gradient(100deg,var(--ink) 38%,#f7dfa6 50%,var(--ink) 62%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qShine 2.2s .5s ease-out both}@keyframes qShine{to{background-position:0 0}}
+.opts button{position:relative;display:flex;align-items:center;gap:14px;padding:14px;animation:qOpt .5s calc(.12s + var(--i)*.08s) cubic-bezier(.2,.8,.2,1) both}@keyframes qOpt{from{opacity:0;transform:translateY(16px)}}
+.opts button:hover,.opts button:focus-visible{border-color:var(--oc);background:color-mix(in srgb,var(--oc) 9%,transparent)}
+.opts.wait button:not(.sel){opacity:.35;transition:opacity .3s;animation:none}
+.opts button.sel{border-color:var(--oc);background:color-mix(in srgb,var(--oc) 16%,transparent);animation:none}
+.opts button.sel::after{content:'✓';position:absolute;right:14px;top:50%;translate:0 -50%;color:var(--oc);font:800 1rem Manrope;animation:atIn .3s}
+.ot{min-width:0}.ot b{display:block;font:700 .96rem Manrope}.ot small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35;margin-top:2px}
+.orb{position:relative;flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:var(--oc);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),color-mix(in srgb,var(--oc) 30%,transparent) 34%,color-mix(in srgb,var(--oc) 12%,transparent) 70%);box-shadow:inset 0 -5px 12px color-mix(in srgb,var(--oc) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.orb svg{width:24px;height:24px}
+.opts button:hover .orb,.opts button.sel .orb{transform:scale(1.09);box-shadow:inset 0 -5px 12px color-mix(in srgb,var(--oc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.5),0 6px 20px color-mix(in srgb,var(--oc) 34%,transparent)}
+/* сухая — матовая, жирная — глянец, комбинированная — половина на половину, чувствительная — лёгкий румянец */
+.orb.s0,.orb.s1,.orb.s2,.orb.s3{overflow:hidden}
+.orb.s0{background:radial-gradient(circle at 40% 35%,#f0d3b4,#c99468)}.orb.s0::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(28deg,rgba(90,52,24,.2) 0 1px,transparent 1px 7px),repeating-linear-gradient(118deg,rgba(255,255,255,.2) 0 1px,transparent 1px 9px)}
+.orb.s1{background:radial-gradient(circle at 30% 24%,#fff 0 9%,#ffe9b8 18%,#e5b869 52%,#a97833)}.orb.s1::after{content:'';position:absolute;right:20%;bottom:18%;width:34%;height:16%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(2px);rotate:-28deg}
+.orb.s2{background:linear-gradient(120deg,#e9c9a4 50%,transparent 50%),radial-gradient(circle at 70% 60%,#fff 0 7%,#f2d9c8 16%,#c08f78)}
+.orb.s3{background:radial-gradient(circle at 62% 60%,rgba(226,92,112,.75),transparent 46%),radial-gradient(circle at 36% 30%,#fff1ee,#f0bfb9 60%,#d9928f)}
+body.day .qbox h3{background-image:linear-gradient(100deg,var(--ink) 38%,#b8862f 50%,var(--ink) 62%)}body.day .qn{color:#8a5f16}
+body.day .orb:not(.s0,.s1,.s2,.s3){color:color-mix(in srgb,var(--oc) 45%,#2a1d22)}
+body.day .opts button:hover,body.day .opts button.sel{background:color-mix(in srgb,var(--oc) 14%,#fff)}body.day .opts button.sel::after{color:#8a5f16}
+@media(max-width:600px){.qbox h3{font-size:1.5rem}.opts button{padding:11px 12px}.orb{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.qstep,.qbox h3,.opts button{animation:none}.qbox h3{background-position:0 0}.orb,.qbox::before{transition:none}}
+
+/* ===== фон теста Ф3 «Изумрудный мрамор с золотом» (одинаковый днём и ночью, днём чуть светлее) ===== */
+.quiz,body.day .quiz{--ink:#f7f1e6;--muted:#c3d3ca;--gold:#f0d08a;position:relative;overflow:hidden;isolation:isolate;color:var(--ink);border-color:rgba(240,208,138,.3);background:radial-gradient(60% 90% at 26% 30%,rgba(86,160,132,.34),transparent 70%),radial-gradient(50% 80% at 88% 86%,rgba(54,128,106,.38),transparent 70%),linear-gradient(135deg,#123f36,#0a2a26 55%,#174b40)}
+body.day .quiz{background:radial-gradient(60% 90% at 26% 30%,rgba(120,190,162,.36),transparent 70%),radial-gradient(50% 80% at 88% 86%,rgba(84,158,132,.4),transparent 70%),linear-gradient(135deg,#1a5447,#114038 55%,#206052)}
+.marble{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.marble path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.marble .vn{stroke:#e2bf74;stroke-opacity:.62;stroke-width:1.1}.marble .v0{stroke-width:1.7}.marble .v3{stroke-opacity:.34}
+.marble .vs{stroke-width:2.2}
+.marble{-webkit-mask-image:radial-gradient(34% 46% at 25% 56%,rgba(0,0,0,.2) 55%,#000);mask-image:radial-gradient(34% 46% at 25% 56%,rgba(0,0,0,.2) 55%,#000)}
+@media(max-width:900px){.marble{-webkit-mask-image:linear-gradient(#000 6%,rgba(0,0,0,.2) 14%,rgba(0,0,0,.2) 34%,#000 44%);mask-image:linear-gradient(#000 6%,rgba(0,0,0,.2) 14%,rgba(0,0,0,.2) 34%,#000 44%)}}
+.quiz .qbox,body.day .quiz .qbox{background:rgba(16,66,56,.78);border-color:rgba(240,208,138,.24)}
+.quiz .opts button,body.day .quiz .opts button{background:rgba(9,44,38,.82);border-color:rgba(240,208,138,.22);color:var(--ink)}
+.quiz .opts button:hover,.quiz .opts button.sel,body.day .quiz .opts button:hover,body.day .quiz .opts button.sel{border-color:var(--oc);background:color-mix(in srgb,var(--oc) 18%,rgba(7,30,26,.7))}
+body.day .quiz .steps i:not(.on){background:rgba(255,255,255,.16)}body.day .quiz .steps i.on{background:var(--gold)}
+body.day .quiz .qn,body.day .quiz .k{color:var(--gold)}body.day .quiz .qbox h3{background-image:linear-gradient(100deg,var(--ink) 38%,#f7dfa6 50%,var(--ink) 62%)}
+body.day .quiz .orb:not(.s0,.s1,.s2,.s3){color:var(--oc)}body.day .quiz .opts button.sel::after{color:var(--oc)}
+@media(prefers-reduced-motion:reduce){.marble .vs{display:none}}

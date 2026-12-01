@@ -15,7 +15,7 @@ export const SHOP = {
     qKick: 'Подбор за 30 секунд', qTitle: 'Не знаете, что выбрать?',
     qText: 'Ответьте на три вопроса — и мы предложим средство под вашу кожу. Это как консультация в магазине, только из дома и бесплатно. Если сомневаетесь, напишите нам в WhatsApp — подскажем лично.',
     qs: [['Какой у вас тип кожи?', ['Сухая', 'Жирная', 'Комбинированная', 'Чувствительная']], ['Что хотите улучшить?', ['Сияние', 'Увлажнение', 'Ровный тон', 'Морщинки']], ['Когда пользуетесь уходом?', ['Утром', 'Вечером', 'Утром и вечером', 'Редко']]],
-    qFit: 'Вам подойдёт', qAgain: 'Пройти заново',
+    qHints: ['стянутость, шелушение', 'блеск, заметные поры', 'блестят лоб и нос', 'быстро краснеет'], qFit: 'Вам подойдёт', qAgain: 'Пройти заново',
     qRes: ['Плотный ночной крем с маслом ши: питает сухую кожу, пока вы спите. Утром кожа мягкая, без шелушений.', 'Мягкое очищение без стянутости: убирает лишний жир и макияж, не забивая поры.', 'Лёгкая сыворотка с розовой водой и гиалуроновой кислотой — сияние без жирного блеска.', 'Бережная формула без парабенов и отдушек — подходит даже чувствительной коже.'],
   },
   kg: {
@@ -31,7 +31,7 @@ export const SHOP = {
     qKick: '30 секундда тандоо', qTitle: 'Эмне тандоону билбей жатасызбы?',
     qText: 'Үч суроого жооп бериңиз — биз териңизге ылайыктуу каражатты сунуштайбыз. Бул дүкөндөгү кеңешке окшош, бирок үйдөн жана акысыз. Шектенсеңиз, WhatsApp аркылуу жазыңыз — жеке кеңеш беребиз.',
     qs: [['Териңиздин түрү кандай?', ['Кургак', 'Майлуу', 'Аралаш', 'Сезгич']], ['Эмнени жакшырткыңыз келет?', ['Жаркыроо', 'Нымдуулук', 'Бир калыптуу түс', 'Бырыштар']], ['Күтүмдү качан колдоносуз?', ['Эртең менен', 'Кечинде', 'Эртең менен жана кечинде', 'Сейрек']]],
-    qFit: 'Сизге ылайыктуу', qAgain: 'Кайра өтүү',
+    qHints: ['тартылат, кабырчыктанат', 'жылтырайт, тешикчелер көрүнөт', 'маңдай менен мурун жылтырайт', 'бат кызарат'], qFit: 'Сизге ылайыктуу', qAgain: 'Кайра өтүү',
     qRes: ['Ши майы кошулган коюу түнкү крем: уктап жатканда кургак терини азыктандырат. Эртең менен тери жумшак, кабырчыксыз.', 'Терини тартпай жумшак тазалайт: ашыкча майды жана макияжды кетирет, тешикчелерди бекитпейт.', 'Роза суусу жана гиалурон кислотасы кошулган жеңил сыворотка — майлуу жылтырабай жаркыратат.', 'Парабенсиз жана жыт кошулбаган аяр курам — сезгич териге да ылайыктуу.'],
   },
   en: {
@@ -47,7 +47,7 @@ export const SHOP = {
     qKick: 'Find it in 30 seconds', qTitle: 'Not sure what to choose?',
     qText: 'Answer three questions and we will suggest a product for your skin. Like a consultation in the store — only from home and free. Still unsure? Message us on WhatsApp and we will help personally.',
     qs: [['What is your skin type?', ['Dry', 'Oily', 'Combination', 'Sensitive']], ['What would you like to improve?', ['Glow', 'Hydration', 'Even tone', 'Fine lines']], ['When do you use skincare?', ['Morning', 'Evening', 'Morning and evening', 'Rarely']]],
-    qFit: 'Your match', qAgain: 'Start again',
+    qHints: ['tightness, flaking', 'shine, visible pores', 'shiny forehead and nose', 'reddens easily'], qFit: 'Your match', qAgain: 'Start again',
     qRes: ['A rich night cream with shea butter that nourishes dry skin while you sleep. Soft, flake-free skin in the morning.', 'Gentle cleansing without tightness: removes excess oil and makeup without clogging pores.', 'A light serum with rose water and hyaluronic acid — glow without greasy shine.', 'A gentle formula without parabens or fragrance — suits even sensitive skin.'],
   },
 }
