@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { byId, fmt } from '../store.js'
+import { useCart } from '../cart.js'
 
 // «Колода с секретом»: три фото веером. Наведи — раскрываются шире,
 // нажми — фото переворачивается, на обороте название, цена и «В корзину».
 const IDS = [12, 4, 10] // Rose Bath Oil, Velvet Lip Rouge, Petal Mist
 
 export default function StoryDeck({ t, lang, onAdd }) {
-  const [fl, setFl] = useState(null), [ok, setOk] = useState(null), fan = useRef(null)
+  const [fl, setFl] = useState(null), { cart } = useCart(), fan = useRef(null)
   // нажали мимо карточек — все снова лицом вверх
   useEffect(() => {
     const off = e => { if (!e.target.closest('#fan .fc')) setFl(null) }
@@ -24,7 +25,7 @@ export default function StoryDeck({ t, lang, onAdd }) {
                 <div className="pc"><img src={p.img} alt={p.name} /><span>{t('fanCaps')[k]}</span></div>
                 <div className="bk"><small>{t(p.cat)}</small><h4>{p.name}</h4><p>{p.d[lang]}</p>
                   <div className="rw"><span><b>{fmt(p.price)} {t('cur')}</b>{p.old ? <s>{fmt(p.old)}</s> : null}</span>
-                    <button type="button" disabled={p.out} className={ok === id ? 'ok' : ''} onClick={e => { e.stopPropagation(); onAdd(id); setOk(id); setTimeout(() => setOk(null), 1600) }}>{p.out ? t('soldOut') : ok === id ? t('inCart') : t('toCart')}</button></div></div>
+                    <button type="button" disabled={p.out} className={cart[id] ? 'ok' : ''} onClick={e => { e.stopPropagation(); onAdd(id) }}>{p.out ? t('soldOut') : cart[id] ? t('goCart') : t('toCart')}</button></div></div>
               </div>
             </div>
           )

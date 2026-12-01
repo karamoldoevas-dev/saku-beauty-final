@@ -2,6 +2,7 @@ import { PayIcon } from './PayLogos.jsx'
 import { useEffect, useState } from 'react'
 import { byId, fmt, activePromos, findPromo } from '../store.js'
 import { placeName } from './CityPicker.jsx'
+import { MAX_QTY } from '../cart.js'
 
 // Корзина справа: товары (+/−), «до бесплатной доставки осталось…», итог и «Оформить заказ».
 // Оформление заказа открывается внутри корзины: имя, телефон, курьер или самовывоз, оплата, промокод.
@@ -9,13 +10,13 @@ import { placeName } from './CityPicker.jsx'
 const PAYS = ['mbank', 'optima', 'elcart', 'card', 'cash']
 const FREE_FROM = 1000, COURIER = 300
 
-export default function CartDrawer({ open, onClose, t, lang, cart, shades, setQty, user, onLogin, onOrder, place }) {
+export default function CartDrawer({ open, start = 'cart', onClose, t, lang, cart, shades, setQty, user, onLogin, onOrder, place }) {
   const [step, setStep] = useState('cart') // cart | checkout
   const [how, setHow] = useState('courier'), [pay, setPay] = useState(0)
   const [form, setForm] = useState({ name: '', phone: '', addr: '' }), [bad, setBad] = useState({})
   const [code, setCode] = useState(''), [coupon, setCoupon] = useState(''), [codeMsg, setCodeMsg] = useState('')
   const [busy, setBusy] = useState(false)
-  useEffect(() => { document.body.classList.toggle('cart-open', open); if (!open) setStep('cart') }, [open])
+  useEffect(() => { document.body.classList.toggle('cart-open', open); setStep(open && start === 'checkout' ? 'checkout' : 'cart') }, [open, start])
   useEffect(() => { if (user?.name && !form.name) setForm(f => ({ ...f, name: user.name })) }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!open) return
@@ -68,7 +69,7 @@ export default function CartDrawer({ open, onClose, t, lang, cart, shades, setQt
             <div className="ci" key={id}>
               <div className="pic" style={{ '--c1': p.c1, '--c2': p.c2 }}>{p.img && <img src={p.img} alt="" />}</div>
               <div><h4>{p.name}</h4><small>{t(p.cat)}{shades[id] ? ' · ' + shades[id] : ''}</small>
-                <div className="q"><button aria-label="−" onClick={() => setQty(id, cart[id] - 1)}>−</button><span>{cart[id]}</span><button aria-label="+" onClick={() => setQty(id, cart[id] + 1)}>+</button></div></div>
+                <div className="q"><button aria-label="−" onClick={() => setQty(id, cart[id] - 1)}>−</button><span>{cart[id]}</span><button aria-label="+" disabled={cart[id] >= MAX_QTY} title={cart[id] >= MAX_QTY ? t('maxQty') : undefined} onClick={() => setQty(id, cart[id] + 1)}>+</button>{cart[id] >= MAX_QTY && <small className="mx">{t('maxQty')}</small>}</div></div>
               <div className="p">{p.out ? t('soldOut') : som(p.price * cart[id])}</div>
             </div>
           )

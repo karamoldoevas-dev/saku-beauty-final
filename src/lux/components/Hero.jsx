@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Avatar from './Avatar.jsx'
 import SaleTimer from './SaleTimer.jsx'
 import { byId, fmt, MAX_OFF, PRODUCTS, saleOn, CATS } from '../store.js'
+import { useCart } from '../cart.js'
 import { hello } from '../i18n.js'
 
 // Заголовок: каждая буква вылетает по очереди; слова не разрываются при переносе
@@ -15,7 +16,7 @@ function Letters({ a, b }) {
 // 3D-карточка «Выбор недели»: 4 товара сменяются сами каждые 4,5 сек, наклоняется за мышкой
 function Card3D({ t, onAdd }) {
   const W = [9, 1, 4, 11].map(id => byId[id]).filter(Boolean)
-  const [i, setI] = useState(0), [swap, setSwap] = useState(false), [shown, setShown] = useState(0), [ok, setOk] = useState(false)
+  const [i, setI] = useState(0), [swap, setSwap] = useState(false), [shown, setShown] = useState(0), { cart } = useCart()
   const card = useRef(null), timer = useRef(null), paused = useRef(false)
   const go = k => {
     setI(k); setSwap(true)
@@ -34,7 +35,7 @@ function Card3D({ t, onAdd }) {
     }
     addEventListener('pointermove', mv); return () => removeEventListener('pointermove', mv)
   }, [])
-  const p = W[shown]
+  const p = W[shown], ok = !!cart[W[i].id]
   return (
     <div className="stage">
       <div className="card3d" id="c3d" ref={card}
@@ -45,7 +46,7 @@ function Card3D({ t, onAdd }) {
         <span className="gloss" />
         <div className={'chip c1' + (swap ? ' swap' : '')}><span>{t('hk')[shown]}</span><b>{p.name.replace(/ (Parfum|Serum|Rouge)$/, '')}</b></div>
         <div className={'chip c2' + (swap ? ' swap' : '')}>{t('today')}<b>{fmt(p.price)} {t('cur')}</b></div>
-        <button className="hadd" disabled={W[i].out} aria-label={W[i].out ? t('soldOut') : t('toCart')} onClick={() => { onAdd(W[i].id); setOk(true); setTimeout(() => setOk(false), 1400) }}>{ok ? '✓' : '+'}</button>
+        <button className={'hadd' + (ok ? ' ok' : '')} disabled={W[i].out} aria-label={W[i].out ? t('soldOut') : ok ? t('goCart') : t('toCart')} onClick={() => onAdd(W[i].id)}>{ok ? '✓' : '+'}</button>
       </div>
       <div className="hdots">{W.map((w, k) => <button key={w.id} aria-label={w.name} className={k === i ? 'on' : ''} onClick={() => go(k)}><i key={k === i ? 'a' + i : 'b'} /></button>)}</div>
     </div>

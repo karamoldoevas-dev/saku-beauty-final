@@ -1067,3 +1067,22 @@ html[lang=ky]{--serif:'Noto Serif Display',serif}
 .otoast .x{position:absolute;top:9px;right:9px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:var(--muted)}
 body.day .otoast{background:#fff;border-color:rgba(168,123,44,.5)}body.day .otoast div button{color:#8a5f16}body.day .otoast .x{background:rgba(36,28,34,.07)}
 @media print{.otoast{display:none!important}}
+
+
+/* ===== окошко «Товар добавлен» и кнопка «Перейти в корзину» ===== */
+.atoast{position:fixed;z-index:94;left:50%;translate:-50% 0;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:430px;max-width:calc(100vw - 20px);padding:15px;border-radius:20px;background:#160e13;border:1px solid rgba(240,208,138,.55);box-shadow:0 20px 60px rgba(0,0,0,.55);animation:atIn .5s cubic-bezier(.2,.8,.2,1)}@keyframes atIn{from{opacity:0;transform:translateY(60%)}}
+.atoast .ai{display:flex;gap:13px;align-items:center;padding-right:34px}.atoast .ai>div{min-width:0}
+.atoast .pi{width:58px;height:58px;border-radius:14px;overflow:hidden;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2))}.atoast .pi img{width:100%;height:100%;object-fit:cover;display:block}
+.atoast b{font:700 1rem Manrope}.atoast p{color:var(--muted);font-size:.86rem;margin:2px 0 3px;overflow-wrap:anywhere}
+.atoast .lk{border:0;background:none;padding:3px 0;text-align:left;color:var(--gold);font:700 .84rem Manrope;text-decoration:underline}
+.atoast .ab{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.atoast .ab .mag{padding:13px 10px;font-size:.88rem;width:100%;text-align:center;justify-content:center}
+.atoast .x{position:absolute;top:9px;right:9px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:var(--muted)}
+body.day .atoast{background:#fff;border-color:rgba(168,123,44,.5)}body.day .atoast .lk{color:#8a5f16}body.day .atoast .x{background:rgba(36,28,34,.07)}
+@media(max-width:1024px){.atoast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+@media print{.atoast{display:none!important}}
+@media(prefers-reduced-motion:reduce){.atoast{animation:none}}
+.pcard .row{gap:7px}.pcard .row .pr{flex:none;white-space:nowrap}.pcard .add.ok{min-width:0;line-height:1.15;text-align:center;justify-content:center;padding:8px 9px;font-size:.74rem}
+@container (max-width:215px){.pcard .add.ok{padding:0;font-size:0}}
+.hadd.ok,.slide button.ok,.lcard .la.ok{background:#7fd6a2}
+.ci .q button:disabled,.pdqty button:disabled{opacity:.4}.ci .q .mx{margin-left:4px;font-size:.74rem;color:var(--muted)}
+.atoast .lk span{white-space:nowrap}

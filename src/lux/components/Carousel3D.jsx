@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { byId, fmt } from '../store.js'
+import { useCart } from '../cart.js'
 import { Pic } from './ProductCard.jsx'
 
 // 3D-карусель хитов: карточки стоят по кругу и медленно вращаются, при наведении — останавливаются.
@@ -8,7 +9,7 @@ import { Pic } from './ProductCard.jsx'
 const HITS = [1, 2, 4, 5, 9, 10, 11, 12]
 
 export default function Carousel3D({ t, onAdd, onOpen }) {
-  const ring = useRef(null), [R, setR] = useState(380), [done, setDone] = useState(null)
+  const ring = useRef(null), [R, setR] = useState(380), { cart } = useCart()
   const list = HITS.map(id => byId[id]).filter(Boolean)
   useEffect(() => {
     const el = ring.current
@@ -27,7 +28,7 @@ export default function Carousel3D({ t, onAdd, onOpen }) {
             {p.old ? <span className="off">−{Math.round((1 - p.price / p.old) * 100)}%</span> : null}
             <div><small>{t(p.cat)}</small><h3>{p.name}</h3>
               <div className="pr"><span><b>{fmt(p.price)} {t('cur')}</b>{p.old ? <s>{fmt(p.old)}</s> : null}</span>
-                <button disabled={p.out} title={p.out ? t('soldOut') : undefined} aria-label={p.out ? t('soldOut') : t('toCart')} onClick={() => { onAdd(p.id); setDone(p.id); setTimeout(() => setDone(null), 1500) }}>{done === p.id ? '✓' : '+'}</button></div></div>
+                <button disabled={p.out} title={p.out ? t('soldOut') : undefined} className={cart[p.id] ? 'ok' : ''} aria-label={p.out ? t('soldOut') : cart[p.id] ? t('goCart') : t('toCart')} onClick={() => onAdd(p.id)}>{cart[p.id] ? '✓' : '+'}</button></div></div>
           </div>
         ))}
       </div></div>

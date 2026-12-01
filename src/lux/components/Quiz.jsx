@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { byId, fmt } from '../store.js'
+import { useCart } from '../cart.js'
 
 // Подбор ухода за 30 секунд: три вопроса → подходящее средство с кнопкой «В корзину».
 // Результат зависит от типа кожи (первый вопрос): сухая → ночной крем, жирная → очищающее молочко,
@@ -9,6 +10,7 @@ const RESULT_ID = [2, 3, 1, 1]
 export default function Quiz({ t, onAdd }) {
   const qs = t('qs')
   const [step, setStep] = useState(0), [skin, setSkin] = useState(0)
+  const { cart } = useCart()
   const done = step >= qs.length
   const p = byId[RESULT_ID[skin]]
   return (
@@ -22,7 +24,7 @@ export default function Quiz({ t, onAdd }) {
           {done && <>
             <img src={p.img} alt={p.name} />
             <div><div className="k">{t('qFit')}</div><h4>{p.name}</h4><p style={{ color: 'var(--muted)', fontSize: '.9rem', lineHeight: 1.55 }}>{t('qRes')[skin]}</p>
-              <div style={{ marginTop: 12 }}><button className="mag gold" disabled={p.out} onClick={() => onAdd(p.id)}>{p.out ? t('soldOut') : <>{t('toCart')} · {fmt(p.price)} {t('cur')}</>}</button>
+              <div style={{ marginTop: 12 }}><button className="mag gold" disabled={p.out} onClick={() => onAdd(p.id)}>{p.out ? t('soldOut') : cart[p.id] ? t('goCart') : <>{t('toCart')} · {fmt(p.price)} {t('cur')}</>}</button>
                 <button className="again" onClick={() => { setStep(0); setSkin(0) }}>{t('qAgain')}</button></div></div>
           </>}
         </div>

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { makeT } from './i18n.js'
 import { read, save, byId, setShop, useShop, setDocs, loadCatalog, setRatings } from './store.js'
 import { firebaseReady, googleSignIn, firebaseSignOut, onAuth, person } from '../firebase.js'
 import { cloudOn, isAdmin, sendReview, sendOrder, watchApproved, watchMyOrders, watchShop, watchProducts, watchProductReviews, watchMyProductReviews } from './cloud.js'
+import { CartContext, LOCK, cleanCart, limit } from './cart.js'
 import DropBackground from './components/DropBackground.jsx'
 import Header from './components/Header.jsx'
 import BurgerPanel from './components/BurgerPanel.jsx'
@@ -26,6 +27,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx'
 import CityPicker, { CITIES } from './components/CityPicker.jsx'
 import { ReviewAsk } from './components/ProductReviews.jsx'
 import OrderToast from './components/OrderToast.jsx'
+import AddToast from './components/AddToast.jsx'
 import Assistant from './components/Assistant.jsx'
 import useReveal from './useReveal.js'
 
@@ -71,18 +73,33 @@ export default function LuxApp() {
   }, [])
 
   // ---- корзина, избранное, оттенки — те же ключи, что у старого сайта ----
-  const [cart, setCart] = useState(() => read('saku-cart', {}))
+  const [cart, setCart] = useState(() => cleanCart(read('saku-cart', {})))
   const [wish, setWish] = useState(() => read('saku-wish', []))
   const [shades, setShades] = useState(() => read('saku-shades', {})) // оттенок помады из шоурума — покажем в корзине и в чеке
   useEffect(() => save('saku-cart', cart), [cart])
   useEffect(() => save('saku-wish', wish), [wish])
   useEffect(() => save('saku-shades', shades), [shades])
+  const [added, setAdded] = useState(null) // что только что добавили — для окошка «Товар добавлен»
+  const lastAdd = useRef({}) // номер товара → когда добавили (защита от быстрых повторных нажатий)
+  const closeAdded = useCallback(() => setAdded(null), [])
+  // «В корзину»: первое нажатие кладёт товар, следующие его НЕ дублируют, а открывают корзину.
+  // Возвращает true, если открылась корзина.
   const add = (id, shade, n = 1) => {
-    if (byId[id]?.out) return // товара нет в наличии
-    setCart(c => ({ ...c, [id]: (c[id] || 0) + n }))
+    if (byId[id]?.out) return false // товара нет в наличии
+    const now = Date.now(), newShade = !!shade && shades[id] !== shade
+    if (now - (lastAdd.current[id] || 0) < LOCK) return false // спам: то же нажатие в течение секунды не считаем
+    if (cart[id] && !newShade) { goCart(); return true }
+    lastAdd.current[id] = now
+    setCart(c => (c[id] ? c : { ...c, [id]: limit(n) || 1 })) // уже в корзине — меняется только оттенок
     if (shade) setShades(s => ({ ...s, [id]: shade }))
+    setAdded({ id, shade, at: now })
+    return false
   }
-  const setQty = (id, n) => setCart(c => { const r = { ...c }; if (n > 0) r[id] = n; else delete r[id]; return r })
+  const setQty = useCallback((id, n) => {
+    if (n <= 0) { delete lastAdd.current[id]; setAdded(a => (a && String(a.id) === String(id) ? null : a)) }
+    setCart(c => { const r = { ...c }, k = limit(n); if (k) r[id] = k; else delete r[id]; return r })
+  }, [])
+  const inCart = useMemo(() => ({ cart, shades, setQty }), [cart, shades, setQty])
   const toggleWish = id => setWish(w => (w.includes(id) ? w.filter(x => x !== id) : [...w, id]))
   const cartCount = Object.values(cart).reduce((s, n) => s + n, 0)
   const cartSum = Object.entries(cart).reduce((s, [id, n]) => s + (byId[id]?.out ? 0 : byId[id]?.price || 0) * n, 0)
@@ -134,10 +151,13 @@ export default function LuxApp() {
   const closeMenu = useCallback(() => setMenu(false), [])
   const closeCart = useCallback(() => setCartOpen(false), [])
   const closeSheet = useCallback(() => setSheet(false), [])
-  const openCart = () => setCartOpen(true)
+  const [cartStart, setCartStart] = useState('cart') // на каком шаге открыть корзину: cart | checkout
+  const openCart = () => { setCartStart('cart'); setAdded(null); setCartOpen(true) }
+  const goCart = () => { setView(null); setMenu(false); openCart() } // закрываем окно товара и показываем корзину
+  const goCheckout = () => { goCart(); if (firebaseReady && !user) needLogin(); else setCartStart('checkout') }
   const [wantOrder, setWantOrder] = useState(false) // нажал «Оформить» без входа — после входа вернём в корзину
   const needLogin = () => { setCartOpen(false); setWantOrder(true); setSheet(true) }
-  useEffect(() => { if (user && wantOrder) { setWantOrder(false); setSheet(false); setCartOpen(true) } }, [user, wantOrder])
+  useEffect(() => { if (user && wantOrder) { setWantOrder(false); setSheet(false); openCart() } }, [user, wantOrder]) // eslint-disable-line react-hooks/exhaustive-deps
   const openProfile = () => { setWantOrder(false); setSheet(true) }
 
   // ---- отзывы о магазине, которые клиент оставил сам (пока в браузере; на шаге 5 — в Firebase) ----
@@ -160,7 +180,7 @@ export default function LuxApp() {
 
   useReveal([lang])
 
-  return <>
+  return <CartContext.Provider value={inCart}>
     <DropBackground day={day} />
     <BurgerPanel open={menu} onClose={closeMenu} t={t} lang={lang} setLang={setLang} user={user}
       onCat={pickCat} onGo={scrollTo$} onHome={toTop} onCart={openCart} onProfile={openProfile} onPage={setPage} />
@@ -185,7 +205,7 @@ export default function LuxApp() {
 
     <ErrorBoundary small><ProductModal p={view} onClose={closeView} onPick={setView} t={t} lang={lang} wished={!!view && wish.includes(view.id)} onWish={toggleWish} onAdd={add} user={user} list={prodRevs} myRevs={myRevs || []} todo={view ? toReview.find(x => x.productId === view.id) : null} bookings={bookings} onBook={b => setBookings(l => [b, ...l.filter(x => x.until > Date.now())])} shade={view ? shades[view.id] : null} /></ErrorBoundary>
     <PageModal page={page} setPage={setPage} t={t} lang={lang} />
-    <CartDrawer open={cartOpen} onClose={closeCart} t={t} lang={lang} cart={cart} shades={shades} setQty={setQty} user={user} onLogin={firebaseReady && !user ? needLogin : null} onOrder={onOrder} place={place} />
+    <CartDrawer open={cartOpen} start={cartStart} onClose={closeCart} t={t} lang={lang} cart={cart} shades={shades} setQty={setQty} user={user} onLogin={firebaseReady && !user ? needLogin : null} onOrder={onOrder} place={place} />
     <CityPicker open={cityOpen} place={place} lang={lang} onPick={setPlace} onClose={closeCity} closeLabel={t('close')} />
     <ReceiptModal view={receipt} setView={setReceipt} orders={orders} t={t} lang={lang} toReview={toReview} onReview={id => { setReceipt(null); setView(byId[id]); setTimeout(() => document.getElementById('pdrevs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 500) }} />
     <ProfileSheet why={wantOrder} open={sheet} onClose={closeSheet} t={t} lang={lang} setLang={setLang} user={user} canSignIn={firebaseReady}
@@ -195,9 +215,10 @@ export default function LuxApp() {
       onAdmin={isAdmin(user) ? () => window.open('/admin.html', '_blank') : null} />
     <ErrorBoundary small><Assistant t={t} lang={lang} user={user} cart={{ n: cartCount, sum: cartSum }} orders={orders} onOpen={setView} onAdd={add} /></ErrorBoundary>
     <OrderToast orders={orders} lang={lang} closeLabel={t('close')} onSeen={seenOrder} onOpen={i => { setCartOpen(false); setView(null); setReceipt(i) }} />
+    {!cartOpen && !sheet && <AddToast added={added} t={t} sum={cartSum} onCheckout={goCheckout} onCart={goCart} onClose={closeAdded} />}
     <ReviewAsk todo={toReview} user={user} lang={lang} t={t} />
     <RatePrompt t={t} mineCount={mine.length} onPick={n => { setRatePreset({ n }); document.getElementById('rate')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }} />
     <BottomNav t={t} user={user} cartCount={cartCount} onHome={toTop}
       onCatalog={() => scrollTo$('catalog')} onReviews={() => scrollTo$('best')} onCart={openCart} onProfile={openProfile} />
-  </>
+  </CartContext.Provider>
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { productReviews, fmtDate } from '../../reviews.js'
 import { PRODUCTS, fmt } from '../store.js'
+import { MAX_QTY, useCart } from '../cart.js'
 import Icon from '../icons.jsx'
 import Booking from './Booking.jsx'
 import { ReviewBlock } from './ProductReviews.jsx'
@@ -17,8 +18,10 @@ const NOTE = {
 }
 
 export default function ProductModal({ p, onClose, onPick, t, lang, wished, onWish, onAdd, shade, user, bookings, onBook, list, myRevs, todo }) {
-  const [tab, setTab] = useState('desc'), [qty, setQty] = useState(1), [ok, setOk] = useState(false)
-  useEffect(() => { setTab((TABS.find(([k]) => (k === 'desc' ? p?.info?.long?.ru : k === 'ben' ? p?.info?.ben?.ru?.length : p?.info?.[k]?.ru)) || ['desc'])[0]); setQty(1); setOk(false) }, [p?.id])
+  const [tab, setTab] = useState('desc'), [pick, setPick] = useState(1), { cart, setQty } = useCart()
+  // товара ещё нет в корзине — выбираем, сколько положить; уже лежит — + и − меняют количество в самой корзине
+  const ok = !!(p && cart[p.id]), qty = ok ? cart[p.id] : pick, change = n => (ok ? setQty(p.id, n) : setPick(n))
+  useEffect(() => { setTab((TABS.find(([k]) => (k === 'desc' ? p?.info?.long?.ru : k === 'ben' ? p?.info?.ben?.ru?.length : p?.info?.[k]?.ru)) || ['desc'])[0]); setPick(1) }, [p?.id])
   useEffect(() => {
     document.body.classList.toggle('pd-open', !!p)
     if (!p) return
@@ -55,10 +58,10 @@ export default function ProductModal({ p, onClose, onPick, t, lang, wished, onWi
             </>}
             <div className="pdbuy">
               <div className="pdqty" aria-label={t('pdQty')}>
-                <button aria-label="−" disabled={qty === 1} onClick={() => setQty(q => Math.max(1, q - 1))}>−</button><span>{qty}</span>
-                <button aria-label="+" onClick={() => setQty(q => Math.min(10, q + 1))}>+</button></div>
-              <button disabled={p.out} className={'mag gold pdadd' + (ok ? ' ok' : '')} onClick={() => { onAdd(p.id, null, qty); setOk(true); setTimeout(() => setOk(false), 1600) }}>
-                {p.out ? t('soldOut') : ok ? t('inCart') : <>{t('pdAddN')} · {fmt(p.price * qty)} {t('cur')}</>}</button>
+                <button aria-label="−" disabled={qty === 1} onClick={() => change(Math.max(1, qty - 1))}>−</button><span>{qty}</span>
+                <button aria-label="+" disabled={qty >= MAX_QTY} title={qty >= MAX_QTY ? t('maxQty') : undefined} onClick={() => change(Math.min(MAX_QTY, qty + 1))}>+</button></div>
+              <button disabled={p.out} className={'mag gold pdadd' + (ok ? ' ok' : '')} onClick={() => onAdd(p.id, null, qty)}>
+                {p.out ? t('soldOut') : ok ? t('goCart') : <>{t('pdAddN')} · {fmt(p.price * qty)} {t('cur')}</>}</button>
               <button className={'pdwish' + (wished ? ' on' : '')} aria-label={wished ? t('pdWishOn') : t('pdWishAdd')} aria-pressed={wished} onClick={() => onWish(p.id)}><Icon n="heart" /></button>
             </div>
             <Booking p={p} qty={qty} lang={lang} t={t} user={user} bookings={bookings} onBook={onBook} />

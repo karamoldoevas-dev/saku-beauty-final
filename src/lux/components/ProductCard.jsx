@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import Icon from '../icons.jsx'
 import { fmt } from '../store.js'
+import { useCart } from '../cart.js'
 import LivePrice from './LivePrice.jsx'
 import { fun } from '../../extra.js'
 
@@ -12,7 +12,7 @@ export function Pic({ p, t }) {
 
 // Карточка товара «К7»: золотая нить бежит по краю и лёгкий 3D-наклон (стили .pcard в lux.css)
 export default function ProductCard({ p, t, lang, wished, onWish, onAdd, onOpen, delay = 0 }) {
-  const [ok, setOk] = useState(false)
+  const ok = !!useCart().cart[p.id] // уже в корзине — кнопка ведёт в корзину
   return (
     <article className={'pcard' + (p.old ? ' onsale' : '') + (p.out ? ' sold' : '')} style={{ animationDelay: `${delay}s` }}>
       {/* С1: у товара со скидкой карточка светится, сверху качается бирка «−20%» */}
@@ -28,8 +28,8 @@ export default function ProductCard({ p, t, lang, wished, onWish, onAdd, onOpen,
         <div className="st"><b>{p.rating ? `★ ${p.rating}` : t('fresh')}</b></div>
         <div className="row">
           <div className={'pr' + (p.old ? ' sale' : '')}><LivePrice value={p.price} cur={t('cur')} />{p.old ? <s>{fmt(p.old)}</s> : null}</div>
-          <button disabled={p.out} className={'add' + (ok ? ' ok' : '')} onClick={() => { onAdd(p.id); setOk(true); setTimeout(() => setOk(false), 1600) }}>
-            {p.out ? t('soldOut') : ok ? t('inCart') : <><Icon n="bag" />{t('toCart')}</>}
+          <button disabled={p.out} className={'add' + (ok ? ' ok' : '')} aria-label={p.out ? t('soldOut') : ok ? t('goCart') : t('toCart')} onClick={() => onAdd(p.id)}>
+            {p.out ? t('soldOut') : ok ? t('goCart') : <><Icon n="bag" />{t('toCart')}</>}
           </button>
         </div>
       </div>

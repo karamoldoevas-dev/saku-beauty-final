@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useCart } from '../cart.js'
 import Icon from '../icons.jsx'
 import { fmt } from '../store.js'
 import { A, WA, answer, greeting, askAI, aiReady, isPrivate } from '../lina.js'
@@ -43,7 +44,7 @@ export default function Assistant({ t, lang, user, cart, orders, onOpen, onAdd }
             {m.items?.map(p => (
               <div className="lcard" key={p.id}>
                 <button className="lo" onClick={() => { close(); onOpen(p) }}><span className="pi" style={{ '--c1': p.c1, '--c2': p.c2 }}>{p.img && <img src={p.img} alt="" />}</span><span><b>{p.name}</b><em>{fmt(p.price)} {cur}{p.old ? <s>{fmt(p.old)}</s> : null}</em></span></button>
-                <Add a={a} p={p} onAdd={onAdd} />
+                <Add a={a} t={t} p={p} onAdd={id => onAdd(id) && close()} />
               </div>))}
             {m.wa && <a className="lwa" href={WA} target="_blank" rel="noreferrer">{a.wa}</a>}
           </div>))}
@@ -57,7 +58,7 @@ export default function Assistant({ t, lang, user, cart, orders, onOpen, onAdd }
   </>
 }
 
-function Add({ a, p, onAdd }) {
-  const [ok, setOk] = useState(false)
-  return <button className="la" disabled={p.out} title={p.out ? a.out : a.add} aria-label={`${p.out ? a.out : a.add}: ${p.name}`} onClick={() => { onAdd(p.id); setOk(true); setTimeout(() => setOk(false), 1400) }}>{ok ? '✓' : '+'}</button>
+function Add({ a, t, p, onAdd }) {
+  const ok = !!useCart().cart[p.id]
+  return <button className={'la' + (ok ? ' ok' : '')} disabled={p.out} title={p.out ? a.out : ok ? t('goCart') : a.add} aria-label={`${p.out ? a.out : ok ? t('goCart') : a.add}: ${p.name}`} onClick={() => onAdd(p.id)}>{ok ? '✓' : '+'}</button>
 }
